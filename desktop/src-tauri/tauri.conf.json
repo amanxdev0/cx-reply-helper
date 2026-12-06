@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CX Reply Helper",
+  "version": "1.1.0",
+  "identifier": "com.amanxdev0.cxreplyhelper",
+  "build": {
+    "frontendDist": "../src",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "CX Reply Helper",
+        "width": 920,
+        "height": 780,
+        "resizable": true
+      }
+    ],
+    "withGlobalTauri": true,
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "Draft customer-ready Freshdesk replies with strict per-store policies.",
+    "longDescription": "Paste a Freshdesk ticket conversation, pick the store, paste your master prompt, and get a customer-ready reply. Drafting only \u2014 nothing is ever sent in Freshdesk until you press Send yourself.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.png"
+    ]
+  }
+}
