@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CX Reply Helper</title><style>body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1c2433;background:#f8fafc;margin:0;padding:24px}
+main{max-width:780px;margin:0 auto;background:#fff;border:1px solid #d8dde6;border-radius:14px;padding:20px 22px}
+h1{font-size:19px;margin:0 0 4px}.sub{color:#64748b;font-size:13px;margin:0 0 16px}
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 5px}
+textarea,input,select{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:9px;font:13px/1.55 inherit;color:#1c2433}
+textarea{resize:vertical}.row{display:flex;gap:10px}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+.chip:hover{border-color:#2563eb;color:#2563eb}
+button{border:0;border-radius:8px;background:#2563eb;color:#fff;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+button.ghost{background:#e2e8f0;color:#1e293b;width:auto;padding:9px 12px;font-size:13px;margin:10px 6px 0 0}
+#status{color:#475569;font-size:13px;min-height:18px;margin-top:10px}
+#out{background:#f8fafc}
+.policy{font-size:12px;color:#475569;background:#f1f5f9;border-radius:8px;padding:7px 9px;line-height:1.4;margin-top:6px}
+.policy.warn{background:#fef3c7;color:#92400e}
+#policy-links{font-size:12px;margin-top:6px;word-break:break-all}
+#policy-links a{color:#2563eb}
+.note{font-size:12px;color:#94a3b8;margin-top:14px}
+</style></head><body><main>
+<h1>&#10022; CX Reply Helper</h1>
+<p class="sub">Paste the ticket conversation, pick the store, paste your master prompt — get a customer-ready reply. Drafting only.</p>
+<label for="convo">1. Ticket conversation — paste the full thread from Freshdesk</label>
+<textarea id="convo" rows="7" placeholder="Paste the customer messages + any earlier agent replies here&hellip;"></textarea>
+<label for="store">2. Store — the policy used (auto-detected from the ticket; check it before generating)</label>
+<select id="store"></select>
+<div id="store-note" class="policy">Store: Auto / unknown — do not quote a specific policy. Select the store above.</div>
+<div id="policy-links"></div>
+<label>3. Master prompt — your instruction (pick a template or paste your own)</label>
+<div class="chips" id="chips"></div>
+<textarea id="instr" rows="4" placeholder="Example: offer a 10% partial refund if the customer keeps the product — this is an agent offer, not store policy."></textarea>
+<div class="row">
+<div><label for="tone">Tone</label><select id="tone"><option>Empathetic and polite</option><option>Firm but polite</option><option>Short and direct</option><option>Warm and apologetic</option></select></div>
+<div><label for="lang">Reply language</label><select id="lang"><option value="auto">Auto (from ticket)</option><option>English</option><option>German</option><option>Dutch</option></select></div>
+<div><label for="prov">AI</label><select id="prov"><option value="gemini">Gemini (free key)</option><option value="openai">OpenAI</option><option value="none">No key — rule-based draft + copy prompt for Nova</option></select></div>
+</div>
+<label for="key">API key — stored only in this browser / on this computer (localStorage), never sent to Nova</label>
+<input id="key" type="password" placeholder="Gemini key — free from aistudio.google.com &rarr; Get API key">
+<button id="gen">&#10022; Generate reply</button>
+<div id="status"></div>
+<label for="out">Customer-ready reply — review it, then copy it into Freshdesk</label>
+<textarea id="out" rows="8" placeholder="Your reply will appear here."></textarea>
+<div><button class="ghost" id="copy">&#10871; Copy reply</button><button class="ghost" id="copy-prompt">Copy full prompt for Nova</button></div>
+<p class="note">How it works: the Helper builds one prompt — full ticket + your instruction + the selected store's exact policy (checked 4 Dec 2026) + its long-term memory from /memory — and asks the AI to write only the final reply, in the customer's language, following your policy exactly. No free return label is offered as policy by any readable store. Drafting only — nothing is ever sent in Freshdesk until you press Send yourself.</p>
+</main>
+<script src="policies.js"></script>
+<script src="memory.js"></script>
+<script src="app.js"></script>
+</body></html>
