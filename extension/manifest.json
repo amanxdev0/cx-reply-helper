@@ -1,0 +1,42 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Nova CX Reply Helper"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "styles.css"
+      ],
+      "js": [
+        "memory.js",
+        "content.js"
+      ],
+      "matches": [
+        "https://primeamsterdam.freshdesk.com/*",
+        "https://*.freshdesk.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Reads the open Freshdesk ticket, combines it with your master prompt / instruction and ONLY the selected store's policy (checked 4 Dec 2026), and drafts a customer-ready reply. No free return label is offered as policy by any readable store. Nothing is ever sent \u2014 you approve and paste/send it yourself.",
+  "host_permissions": [
+    "https://primeamsterdam.freshdesk.com/*",
+    "https://*.freshdesk.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "manifest_version": 3,
+  "name": "Nova CX Reply Helper \u2014 Freshdesk",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "version": "1.1.0"
+}
