@@ -1,0 +1,13 @@
+# Secrets — never commit these
+.env
+*.env
+*key*.txt
+credentials.json
+
+# Dependencies and build output
+node_modules/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+dist/
+*.log
+.DS_Store
