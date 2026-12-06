@@ -1,0 +1,40 @@
+name: Release
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Package the Chrome extension
+        shell: pwsh
+        run: |
+          Compress-Archive -Path extension\* -DestinationPath Freshdesk-Reply-Helper.zip
+          Get-ChildItem Freshdesk-Reply-Helper.zip
+      - name: Build the Tauri desktop app
+        working-directory: desktop
+        run: |
+          npm install
+          npm run tauri build
+      - name: Create the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Freshdesk-Reply-Helper.zip
+            desktop/src-tauri/target/release/bundle/msi/*.msi
+            desktop/src-tauri/target/release/bundle/nsis/*.exe
+          body: |
+            CX Reply Helper — drafting only. Nothing is ever sent in Freshdesk until you press Send yourself.
+            - `CX Reply Helper_*.exe` — Windows desktop app (installer). Your API key stays only on your computer.
+            - `Freshdesk-Reply-Helper.zip` — Chrome extension (Load unpacked; manifest.json is at the zip root).
+            - Store policies checked 4 Dec 2026. Cevelle Fashion policy is UNVERIFIED — the Helper states no policy numbers for it.
+          fail_on_unmatched_files: false

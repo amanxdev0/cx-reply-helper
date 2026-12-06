@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JavaScript syntax
+        run: |
+          node --check extension/content.js
+          node --check extension/memory.js
+          node --check web/app.js
+          node --check web/policies.js
+          node --check desktop/src/app.js
+          node --check desktop/src/policies.js
+      - name: Check JSON files
+        run: |
+          python3 -m json.tool extension/manifest.json > /dev/null
+          python3 -m json.tool desktop/src-tauri/tauri.conf.json > /dev/null
+          python3 -m json.tool policies/store-policies.json > /dev/null
+          python3 -m json.tool desktop/package.json > /dev/null
+      - name: No secrets in the repo
+        run: |
+          if grep -RInE "AIza[0-9A-Za-z_-]{10,}|sk-[A-Za-z0-9]{10,}|xox[baprs]-[A-Za-z0-9-]{10,}" --exclude-dir=.git . ; then echo "Possible secret found — remove it."; exit 1; fi
+          echo "No obvious secrets found."
