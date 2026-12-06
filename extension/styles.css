@@ -1,0 +1,32 @@
+.nova-cx-wrap{position:fixed;right:16px;bottom:16px;width:420px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:#fff;border:1px solid #d8dde6;border-radius:14px;box-shadow:0 12px 40px rgba(15,23,42,.22);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;color:#1c2433;z-index:2147483647;overflow:hidden}
+.nova-cx-hidden{display:none!important}
+.nova-cx-head{display:flex;align-items:flex-start;gap:8px;padding:12px 12px 8px;background:#0f172a;color:#fff}
+.nova-cx-head strong{font-size:14px;white-space:nowrap}
+.nova-cx-sub{font-size:11px;opacity:.75;line-height:1.35}
+.nova-cx-x{margin-left:auto;background:transparent;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.nova-cx-body{padding:10px 12px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.nova-cx-ticket{font-size:12px;color:#475569;background:#f1f5f9;border-radius:8px;padding:7px 9px;line-height:1.4}
+.nova-cx-label{font-size:12px;font-weight:600;color:#334155}
+.nova-cx-area{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:12.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1c2433;resize:vertical;background:#fff}
+.nova-cx-area:focus{outline:2px solid #2563eb;outline-offset:1px}
+.nova-cx-out{background:#f8fafc}
+.nova-cx-btn{border:0;border-radius:8px;background:#1e293b;color:#fff;padding:8px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.nova-cx-btn:hover{background:#334155}
+.nova-cx-btn:disabled{opacity:.55;cursor:wait}
+.nova-cx-generate{background:#2563eb;width:100%;padding:10px;font-size:13.5px}
+.nova-cx-generate:hover{background:#1d4ed8}
+.nova-cx-ghost{background:#e2e8f0;color:#1e293b}
+.nova-cx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nova-cx-chip{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:4px 9px;font-size:11.5px;cursor:pointer;color:#334155}
+.nova-cx-chip:hover{border-color:#2563eb;color:#2563eb}
+.nova-cx-row{display:flex;gap:8px}
+.nova-cx-row .nova-cx-btn{flex:1}
+.nova-cx-sel,.nova-cx-input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:8px;padding:7px 8px;font-size:12.5px;color:#1c2433;background:#fff;box-sizing:border-box}
+.nova-cx-status{font-size:12px;color:#475569;line-height:1.45;min-height:16px}
+.nova-cx-foot{font-size:11px;color:#94a3b8;line-height:1.4}
+.nova-cx-toggle{position:fixed;right:16px;bottom:16px;z-index:2147483647;border:0;border-radius:999px;background:#2563eb;color:#fff;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(37,99,235,.4);display:flex}
+.nova-cx-store{width:100%}
+.nova-cx-policy{font-size:12px;color:#334155;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:7px 9px;line-height:1.45}
+.nova-cx-policy.nova-cx-warn{background:#fef3c7;border-color:#f59e0b;color:#78350f}
+.nova-cx-links{font-size:11.5px;color:#475569;line-height:1.6;word-break:break-all}
+.nova-cx-links a{color:#2563eb}
