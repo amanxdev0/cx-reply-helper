@@ -1,5 +1,7 @@
 # CX Reply Helper
 
+**What this project is about:** a drafting assistant for Freshdesk customer-support agents who answer shoppers of many different fashion stores. Each store has its own return, refund, cancellation and shipping policy, and agents were quoting the wrong store's rules — or promising things no store's policy offers, like a free return label. This Helper reads the whole ticket, works out which store it belongs to, and drafts a customer-ready reply in the customer's language (English, German or Dutch) that quotes **only that store's policy**, in the agent's own voice — always "I", never "We", and always framed in the store's favour.
+
 Paste a Freshdesk ticket + your instruction, get a customer-ready reply —
 with **strict per-store policies**. For everyone: a Chrome extension, a
 standalone web version, and a Windows desktop app (`.exe`).
@@ -7,6 +9,8 @@ standalone web version, and a Windows desktop app (`.exe`).
 > **Drafting only.** Nothing is ever sent in Freshdesk by this tool. It only
 > drafts. You read the draft, approve the exact wording, and press Send
 > yourself.
+
+It also has a memory of its own: the files in [`/memory`](memory/) — house rules, support skills, and the out-of-stock SOPs — which the agent can edit on GitHub, and which the Helper follows in every draft.
 
 ## What it does
 
