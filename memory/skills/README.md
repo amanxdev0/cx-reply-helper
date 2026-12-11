@@ -17,6 +17,21 @@ applies the ones that fit the ticket.
 | `08-policy-first.md` | Policy first |
 | `09-german-and-dutch-customers.md` | German and Dutch customers |
 | `10-patience-under-pressure.md` | Patience under pressure |
+| `11-oos-decision.md` | OOS decision (which cases need an outbound email) |
+| `12-oos-templates.md` | OOS templates, step-by-step (free upgrade → choose another → store credit) |
+| `13-oos-full-refund.md` | OOS full refund (registered, never issued — OOS confirmations only) |
+| `14-free-return-request.md` | Free return request — policy reply, never offer a free return |
+| `15-partial-refund-max-20.md` | Direct partial refund, maximum 20% (PayPal and credit card) |
+| `16-negotiation-ladder.md` | Negotiation ladder: 10% → 15% → 20% final (from Oct–Nov 2026 tickets) |
+| `17-reorder-50-percent.md` | 50% reorder option, wrong size only |
+| `18-standard-reply-structure.md` | Standard reply structure and return block (Wu Xi / Pan Da) |
+| `19-cancellation-and-upsell.md` | Cancellation and post-purchase upsell disputes |
+| `20-photo-requests-free-replacement.md` | Photo requests and free replacement |
+| `21-refund-status-confirmations.md` | Refund-status confirmations (Dale / finance team) |
+| `22-automatic-drafting.md` | Automatic drafting — paste the conversation, get a ready reply |
+| `23-marketing-refusal-and-signoffs.md` | Marketing refusal and sign-off rules |
+| `24-do-not-re-ask.md` | Do not re-ask (never ask for what the thread already has) |
+| `25-thread-contradiction-check.md` | Thread-contradiction check (flag, do not draft over it) |
 
 ## Add a new skill by adding a file here
 

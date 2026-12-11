@@ -7,7 +7,7 @@ Do:
 - Identify the supplier correctly (store list, then the sheets) and use only that supplier's channels — Dayone in Dayone, Panda in Panda.
 - For unfulfilled: tell the supplier "do not bill us", tracker No / 0, notify Harsh, then tell the customer the refund is registered.
 - For fulfilled-not-moved: ask the supplier for 100% of COGS, tell the customer confirmation comes in 24 hours, set the ticket Pending with the private note, check the next day, update the tracker, notify Harsh, then confirm "registered and approved" and resolve.
-- Always say "registered", never "issued", in every customer reply.
+- In OOS full-refund confirmations to the customer, always say "registered", never "issued". This wording is scoped to OOS full-refund confirmations ONLY — the team's standard return template uses "issued" everywhere else ("Refunds will only be issued after we have received the items in perfect condition"), so do not apply "registered, never issued" to ordinary replies.
 
 Don't:
 - Don't confirm anything to the customer before checking fulfilment and the supplier.
